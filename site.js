@@ -54,3 +54,14 @@ lightbox.addEventListener('click', event => {
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Hero parallax: the photo scrolls at 70% of the page speed
+const hero = document.querySelector('.hero');
+const heroImage = hero.querySelector('.hero-image');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const parallax = () => {
+    const shift = reducedMotion.matches ? 0 : Math.min(scrollY, hero.offsetHeight) * 0.3;
+    heroImage.style.transform = `translate3d(0, ${shift}px, 0)`;
+};
+addEventListener('scroll', parallax, { passive: true });
+parallax();
